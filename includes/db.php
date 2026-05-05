@@ -8,6 +8,21 @@ if (!is_dir($databaseDirectory)) {
     mkdir($databaseDirectory, 0775, true);
 }
 
+// SQLite necesita permisos de escritura sobre el directorio (para crear archivos
+// journal/WAL temporales) y sobre el archivo .sqlite. En XAMPP el servidor corre
+// como `daemon` y a menudo el directorio queda con 755 / archivo con 644, lo que
+// rompe INSERT/UPDATE/DELETE silenciosamente con HTTP 500.
+if (!is_writable($databaseDirectory) || (file_exists($databasePath) && !is_writable($databasePath))) {
+    http_response_code(500);
+    exit(
+        '<h1>Permisos insuficientes en la base de datos</h1>'
+        . '<p>El servidor no puede escribir en <code>' . htmlspecialchars($databaseDirectory, ENT_QUOTES, 'UTF-8') . '</code>.</p>'
+        . '<p>Ejecuta en una terminal:</p>'
+        . '<pre>chmod 777 ' . htmlspecialchars($databaseDirectory, ENT_QUOTES, 'UTF-8') . "\n"
+        . 'chmod 666 ' . htmlspecialchars($databasePath, ENT_QUOTES, 'UTF-8') . '</pre>'
+    );
+}
+
 try {
     $pdo = new PDO('sqlite:' . $databasePath);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
