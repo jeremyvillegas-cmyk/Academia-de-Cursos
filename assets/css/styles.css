@@ -1,0 +1,131 @@
+:root {
+    --brand: #1967d2;
+    --brand-dark: #124a99;
+    --ink: #182033;
+    --muted: #65738a;
+    --surface: #ffffff;
+    --soft: #f4f7fb;
+    --line: #dbe3ef;
+}
+
+body {
+    background: var(--soft);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar.bg-primary,
+.btn-primary,
+.text-bg-primary {
+    background-color: var(--brand) !important;
+}
+
+.btn-primary {
+    border-color: var(--brand) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-dark) !important;
+    border-color: var(--brand-dark) !important;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1967d2 0%, #1b8a8f 100%);
+    color: #ffffff;
+}
+
+.hero-panel,
+.course-card,
+.form-panel,
+.table-panel,
+.filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(24, 32, 51, 0.08);
+}
+
+.hero-panel {
+    color: var(--ink);
+}
+
+.metric-box {
+    background: var(--soft);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.metric-value {
+    display: block;
+    color: var(--brand);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.page-heading {
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.chip {
+    background: #eef4ff;
+    border: 1px solid #cfe0ff;
+    border-radius: 999px;
+    color: #174ea6;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.form-panel,
+.table-panel {
+    padding: 1.25rem;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.site-footer {
+    background: #172033;
+    color: #dce6f5;
+}
+
+.course-item.is-hidden {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section .btn {
+        width: 100%;
+    }
+
+    .table-panel,
+    .form-panel,
+    .course-card {
+        padding: 1rem;
+    }
+}
