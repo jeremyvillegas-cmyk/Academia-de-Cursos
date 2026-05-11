@@ -61,4 +61,4 @@ Proyecto final de Programacion Web: una plataforma de cursos construida con PHP,
 
 ## Repositorio
 
-URL de GitHub: pendiente de agregar al subir el proyecto.
+URL de GitHub:
